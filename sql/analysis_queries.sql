@@ -86,6 +86,21 @@ FROM clean_orders
 GROUP BY category
 ORDER BY total_revenue DESC;
 
+-- Check: is the gap between the top three and Apparel/Toys about how much
+-- people spend, or about how often each category is bought?
+-- Average spend per line is similar everywhere ($351-$411), but Apparel and
+-- Toys have about 300 lines each against about 470 for the top three.
+-- So the gap is mostly volume (how often), not price.
+SELECT
+    category,
+    COUNT(*) AS transaction_lines,
+    ROUND(AVG(line_revenue), 2) AS avg_line_revenue,
+    ROUND(AVG(quantity), 2) AS avg_quantity,
+    ROUND(AVG(unit_price), 2) AS avg_unit_price
+FROM clean_orders
+GROUP BY category
+ORDER BY avg_line_revenue DESC;
+
 -- ==========================================
 -- QUESTION 2: Are a few customers driving revenue?
 -- ==========================================
